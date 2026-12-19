@@ -1,0 +1,16 @@
+[package]
+name = "benchrun"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency Rust CLI benchmarking tool with warmup runs, statistical summaries (mean, stddev, p50, p95), side-by-side speedup comparisons, and Markdown/JSON export."
+license = "MIT"
+keywords = ["benchmark", "cli", "performance", "timing", "rust"]
+categories = ["command-line-utilities", "development-tools::profiling"]
+
+[[bin]]
+name = "benchrun"
+path = "src/main.rs"
+
+[lib]
+name = "benchrun"
+path = "src/lib.rs"

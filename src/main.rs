@@ -1,4 +1,4 @@
-use benchrun::export::{render_json, render_markdown, render_pretty};
+use benchrun::export::{render_csv, render_json, render_markdown, render_pretty};
 use benchrun::runner::{benchmark_command, RunConfig};
 use std::env;
 use std::fs;
@@ -18,6 +18,7 @@ fn main() -> ExitCode {
     let mut names: Vec<String> = Vec::new();
     let mut export_md: Option<String> = None;
     let mut export_json: Option<String> = None;
+    let mut export_csv: Option<String> = None;
     let mut no_color = env::var_os("NO_COLOR").is_some();
 
     let mut i = 0;
@@ -84,6 +85,14 @@ fn main() -> ExitCode {
                 };
                 export_json = Some(v.clone());
             }
+            "--export-csv" => {
+                i += 1;
+                let Some(v) = args.get(i) else {
+                    eprintln!("Missing path for --export-csv");
+                    return ExitCode::from(2);
+                };
+                export_csv = Some(v.clone());
+            }
             "--no-color" => no_color = true,
             "--" => {
                 commands.extend(args[i + 1..].iter().cloned());
@@ -129,6 +138,14 @@ fn main() -> ExitCode {
         let js = render_json(&results);
         if let Err(e) = fs::write(&path, js) {
             eprintln!("Failed to write JSON export '{}': {}", path, e);
+            return ExitCode::from(2);
+        }
+    }
+
+    if let Some(path) = export_csv {
+        let csv = render_csv(&results);
+        if let Err(e) = fs::write(&path, csv) {
+            eprintln!("Failed to write CSV export '{}': {}", path, e);
             return ExitCode::from(2);
         }
     }

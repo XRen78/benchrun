@@ -134,6 +134,26 @@ pub fn render_json(results: &[BenchSummary]) -> String {
     out
 }
 
+pub fn render_csv(results: &[BenchSummary]) -> String {
+    let mut out = String::from("name,command,runs,failures,mean_ms,stddev_ms,min_ms,median_ms,p95_ms,max_ms\n");
+    for r in results {
+        out.push_str(&format!(
+            "\"{}\",\"{}\",{},{},{:.4},{:.4},{:.4},{:.4},{:.4},{:.4}\n",
+            r.name.replace('"', "\"\""),
+            r.command.replace('"', "\"\""),
+            r.runs,
+            r.failures,
+            r.mean_ms,
+            r.stddev_ms,
+            r.min_ms,
+            r.median_ms,
+            r.p95_ms,
+            r.max_ms
+        ));
+    }
+    out
+}
+
 fn escape_json(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for c in s.chars() {
